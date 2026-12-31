@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110e37">
+<meta name="robots" content="noindex,nofollow">
+<title>Laddu &amp; Habu · Our little island</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='29'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+<style>__CSS__</style>
+</head>
+<body>
+<main id="stage" aria-label="Laddu and Habu's interactive island">
+<div id="world"></div><div class="shade"></div><div id="curtain"></div>
+<header>
+<div class="logo"><svg viewBox="0 0 46 44" width="44" height="42" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 35C16 30 3 24 4 15C5 5 16 6 20 14C24 6 34 6 35 15C36 21 27 30 20 35Z"/><path d="M29 38C25 34 15 29 16 22C17 16 24 14 29 21C34 15 42 16 42 23C42 29 34 34 29 38Z" stroke="#ff93b8"/></svg>Our little island</div>
+<div class="tools"><button id="sound" hidden aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="waves" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg></button><button id="auto" title="Play the tour automatically" aria-pressed="false"><svg id="play" viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg><span>Play tour</span></button><button id="menu" aria-label="Island chapters" title="Island chapters"><svg viewBox="0 0 24 24"><path d="M3 6H21M3 12H21M3 18H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+</header>
+<div id="message" aria-live="polite"></div>
+<div id="actions"><div id="caption"></div><div id="row"><button id="act" class="primary"></button><button id="extra" hidden></button></div><nav id="steps" aria-label="Chapters"></nav></div>
+<section id="intro" aria-label="A question for Habu">
+  <div class="intro-card">
+    <div class="intro-heart" aria-hidden="true">♡</div>
+    <div id="introStep1" class="intro-step">
+      <p class="intro-eyebrow">Dear Habu,</p>
+      <h1 class="intro-title">Do you love Karn?</h1>
+      <p class="intro-hint" id="noHint" aria-live="polite"></p>
+      <div class="intro-buttons">
+        <button id="btnYes" class="primary" type="button">Yes ❤️</button>
+        <button id="btnNo" class="intro-no" type="button">No</button>
+      </div>
+    </div>
+    <div id="introStep2" class="intro-step" hidden>
+      <p class="intro-eyebrow">Yay! I knew it 🥰💕</p>
+      <h1 class="intro-title">What’s your love name?</h1>
+      <p class="intro-hint" id="nameHint" aria-live="polite"></p>
+      <div class="intro-buttons">
+        <button id="btnKarn" class="intro-choice" type="button">Karn</button>
+        <button id="btnLaddu" class="intro-choice intro-laddu" type="button">Laddu 💕</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="loading"><div>♡</div><em>Lighting the island…</em></div>
+</main>
+<dialog id="panel"><button class="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<script id="memories" type="application/json">__PHOTOS__</script>
+<script id="track" type="application/json">__TRACK__</script>
+<script id="letter" type="application/json">__LETTER__</script>
+<script>__APP__</script>
+</body></html>

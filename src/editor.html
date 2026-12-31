@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Personalize our little island</title>
+  <style>
+    @font-face {
+      font-family: Nunito;
+      src: url(data:font/ttf;base64,__NUNITO__);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+        env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background:
+        radial-gradient(ellipse at top, #51275b, transparent 68%), #100d2a;
+      color: #fff6ed;
+      min-height: 100vh;
+      font:
+        16px/1.5 Nunito,
+        Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 890px;
+      margin: auto;
+      padding: 42px 22px;
+    }
+    header {
+      text-align: center;
+    }
+    small {
+      color: #ffbcd1;
+      letter-spacing: 0.2em;
+    }
+    h1 {
+      font:
+        clamp(30px, 6.8vw, 54px)/1.15 Nunito,
+        Arial,
+        sans-serif;
+      letter-spacing: -0.025em;
+      margin: 0.2em 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 22px 0 6px;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #e6dae9;
+    }
+    #slots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .slot {
+      position: relative;
+    }
+    button,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #ffdbe360;
+      background: #ffffff09;
+      border-radius: 18px;
+    }
+    button {
+      cursor: pointer;
+      min-height: 42px;
+      padding: 9px 18px;
+    }
+    button:hover {
+      background-color: #ff95bd35;
+    }
+    button:focus-visible,
+    textarea:focus {
+      outline: 3px solid #ffc19d;
+      outline-offset: 3px;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .pick {
+      display: block;
+      aspect-ratio: 4/5;
+      width: 100%;
+      position: relative;
+      padding: 4px;
+      overflow: hidden;
+      border-style: dashed;
+    }
+    .pick span {
+      display: block;
+      font:
+        32px Nunito,
+        sans-serif;
+      color: #ffbad6;
+    }
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #1b1133;
+    }
+    .remove {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      padding: 0;
+      width: 32px;
+      min-height: 32px;
+      font: 22px Arial;
+      border-radius: 50%;
+      background: #22122ce8;
+    }
+    #count {
+      float: right;
+      font-size: 15px;
+      color: #f6bfd7;
+    }
+    textarea {
+      width: 100%;
+      height: 186px;
+      padding: 18px;
+      display: block;
+      resize: vertical;
+      background: #fff5e9;
+      color: #501934;
+      font:
+        17px/1.5 system-ui,
+        sans-serif;
+    }
+    footer {
+      display: flex;
+      justify-content: end;
+      gap: 12px;
+      margin: 20px 0 14px;
+      flex-wrap: wrap;
+    }
+    #save {
+      background: linear-gradient(130deg, #ffe3d8, #ff9cb9);
+      color: #551639;
+    }
+    #feedback {
+      font-size: 15px;
+    }
+    dialog {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      background: #100d2a;
+      color: white;
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+        env(safe-area-inset-bottom) env(safe-area-inset-left);
+      overflow: hidden;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    iframe {
+      display: block;
+      border: 0;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+    }
+    #close {
+      margin: 8px;
+    }
+    @media (max-width: 630px) {
+      main {
+        padding: 24px 16px;
+      }
+      #slots {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      textarea {
+        height: 250px;
+      }
+      footer {
+        justify-content: stretch;
+      }
+      footer button {
+        flex: 1;
+        white-space: nowrap;
+        padding-inline: 10px;
+      }
+    }
+    #audioRow {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    #audioPick {
+      font: inherit;
+      color: #ffe0e9;
+      max-width: 100%;
+    }
+    #audioPick::file-selector-button {
+      cursor: pointer;
+      font: inherit;
+      color: #ffe9e9;
+      background: #ffffff09;
+      border-radius: 16px;
+      border: 1px solid #ffdbe360;
+      padding: 10px 16px;
+      margin-right: 14px;
+    }
+    #audioPreview {
+      width: 100%;
+      margin: 14px 0 0;
+    }
+    #songStatus {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #ffc6d8;
+    }
+    @media (max-width: 640px) {
+      main {
+        padding-inline: 14px;
+      }
+      button {
+        min-height: 44px;
+      }
+      #slots {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .slot {
+        min-width: 0;
+      }
+      .pick {
+        min-width: 0;
+      }
+      .remove {
+        width: 36px;
+        min-height: 36px;
+        top: 2px;
+        right: 2px;
+      }
+      #audioPick {
+        min-width: 0;
+        width: 100%;
+      }
+      textarea {
+        font:
+          16px/1.52 system-ui,
+          sans-serif;
+      }
+      footer {
+        gap: 8px;
+      }
+      footer button {
+        font-size: 15px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      #count {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 350px) {
+      footer button {
+        flex: 1 0 100%;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      #close {
+        font-size: 14px;
+        padding-block: 5px;
+        margin: 4px;
+        min-height: 36px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <small>LADDU &amp; HABU</small>
+      <h1>Our little island</h1>
+      <p>
+        Choose your photos and write a letter for Habu. Everything stays on this
+        device.
+      </p>
+    </header>
+    <h2>Five memories <span id="count" aria-live="polite"></span></h2>
+    <p>
+      Click a frame to replace its photo. To paste Downloads paths on Mac, edit
+      Photos.txt and run Update Photos.command.
+    </p>
+    <div id="slots"></div>
+    <input
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+      id="file"
+    />
+    <h2><label for="audioPick">Your song</label></h2>
+    <p>
+      To change the song, choose an MP3 or M4A. Music starts when you start the
+      tour and continues across all scenes, including the fireworks.
+    </p>
+    <div id="audioRow">
+      <input
+        type="file"
+        id="audioPick"
+        accept=".mp3,.m4a,audio/mpeg,audio/mp4"
+      /><button hidden id="removeSong">Remove song</button>
+    </div>
+    <audio hidden controls id="audioPreview" preload="metadata"></audio>
+    <p id="songStatus" role="status">
+      No song selected. The island will be silent.
+    </p>
+    <h2><label for="words">Your letter</label></h2>
+    <p>The island adds “Dear Habu,” and signs it “Yours, Laddu ♡” for you.</p>
+    <textarea maxlength="2500" id="words"></textarea>
+    <footer>
+      <button id="preview">Preview island</button
+      ><button id="save">Save index.html</button>
+    </footer>
+    <p id="feedback" role="status">
+      Save before closing this page. Your photos, song and letter will be inside
+      the downloaded file.
+    </p>
+  </main>
+  <dialog>
+    <button id="close">← Back to editor</button
+    ><iframe title="Island preview"></iframe>
+  </dialog>
+  <script>
+    // Avoid a large temporary JS number array when opening the editor on a phone.
+    function decodePage(raw) {
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    const base = decodePage(atob("__BUNDLE__"));
+    const by = (id) => document.getElementById(id);
+    function embeddedValue(key) {
+      const marker = '<script id="' + key + '" type="application/json">';
+      const start = base.indexOf(marker) + marker.length;
+      return JSON.parse(
+        base.slice(start, base.indexOf("</scr" + "ipt>", start)),
+      );
+    }
+    const photos = embeddedValue("memories");
+    const initial = embeddedValue("letter");
+    by("words").value = initial;
+    const dialog = document.querySelector("dialog"),
+      frame = document.querySelector("iframe");
+    let track = embeddedValue("track");
+    const audio = by("audioPreview");
+    function showTrack() {
+      audio.pause();
+      by("removeSong").hidden = audio.hidden = !track;
+      if (track) {
+        audio.src = track;
+        by("songStatus").textContent =
+          "Your full song is included. Save index.html to keep it.";
+      } else {
+        audio.removeAttribute("src");
+        audio.load();
+        by("songStatus").textContent =
+          "No song selected. The island will be silent.";
+      }
+    }
+    showTrack();
+    by("removeSong").onclick = () => {
+      track = null;
+      by("audioPick").value = "";
+      showTrack();
+    };
+    by("audioPick").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const picker = e.target;
+      const pending = document.querySelectorAll("main button, main input");
+      pending.forEach((b) => (b.disabled = true));
+      by("songStatus").textContent = "Checking the song…";
+      const url = URL.createObjectURL(file);
+      try {
+        const probe = new Audio();
+        await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(Error("Timed out")), 15000);
+          probe.onloadedmetadata = () => {
+            clearTimeout(timeout);
+            resolve();
+          };
+          probe.onerror = () => {
+            clearTimeout(timeout);
+            reject(Error("Invalid audio"));
+          };
+          probe.preload = "metadata";
+          probe.src = url;
+        });
+        if (!Number.isFinite(probe.duration) || probe.duration <= 0)
+          throw Error("Invalid duration");
+        const raw = await new Promise((resolve, reject) => {
+          let reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        track = raw;
+        showTrack();
+      } catch {
+        picker.value = "";
+        by("songStatus").textContent =
+          "Could not read this file. Choose a playable MP3 or M4A. Your previous selection is unchanged.";
+      } finally {
+        URL.revokeObjectURL(url);
+        pending.forEach((b) => (b.disabled = false));
+      }
+    };
+    let active = 0;
+    function status(message) {
+      by("feedback").textContent = message;
+    }
+    function render() {
+      by("slots").replaceChildren();
+      photos.forEach((data, i) => {
+        const div = document.createElement("div"),
+          button = document.createElement("button");
+        div.className = "slot";
+        button.className = "pick";
+        button.setAttribute(
+          "aria-label",
+          (data ? "Replace" : "Add") + " photo " + (i + 1),
+        );
+        button.innerHTML = "<span>+</span>Photo " + (i + 1);
+        button.onclick = () => {
+          active = i;
+          by("file").value = "";
+          by("file").click();
+        };
+        div.append(button);
+        if (data) {
+          let img = new Image();
+          img.src = data;
+          img.alt = "Photo " + (i + 1);
+          button.replaceChildren(img);
+          const del = document.createElement("button");
+          del.textContent = "×";
+          del.className = "remove";
+          del.setAttribute("aria-label", "Remove photo " + (i + 1));
+          del.onclick = () => {
+            photos[i] = null;
+            render();
+            status(
+              "Photo removed. This frame will show an illustration. Save to keep your changes.",
+            );
+          };
+          div.append(del);
+        }
+        by("slots").append(div);
+      });
+      by("count").textContent = photos.filter(Boolean).length + " of 5 photos";
+    }
+    render();
+    by("file").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
+        return status("Please choose a JPG, PNG or WebP file.");
+      const url = URL.createObjectURL(file);
+      document
+        .querySelectorAll("main button, main input")
+        .forEach((b) => (b.disabled = true));
+      try {
+        status("Preparing your photo…");
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const c = document.createElement("canvas"),
+          f = Math.min(1, 1600 / Math.max(img.width, img.height));
+        c.width = Math.max(1, Math.round(img.width * f));
+        c.height = Math.max(1, Math.round(img.height * f));
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#1a1130";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        photos[active] = c.toDataURL("image/jpeg", 0.91);
+        render();
+        status(
+          "Photo ready. Preview the cinema and gallery to see it on the island.",
+        );
+      } catch {
+        status("Could not open that photo. Try a different JPG, PNG or WebP.");
+      } finally {
+        URL.revokeObjectURL(url);
+        document
+          .querySelectorAll("main button, main input")
+          .forEach((b) => (b.disabled = false));
+      }
+    };
+    function exportPage() {
+      let html = base;
+      for (const [key, value] of [
+        ["memories", photos],
+        ["track", track],
+        ["letter", by("words").value.trim() || initial],
+      ]) {
+        const marker = '<script id="' + key + '" type="application/json">';
+        const start = html.indexOf(marker) + marker.length;
+        html =
+          html.slice(0, start) +
+          JSON.stringify(value).replaceAll("<", "\\u003c") +
+          html.slice(html.indexOf("</scr" + "ipt>", start));
+      }
+      return html;
+    }
+    by("preview").onclick = () => {
+      audio.pause();
+      dialog.showModal();
+      frame.srcdoc = exportPage();
+    };
+    by("close").onclick = () => dialog.close();
+    dialog.onclose = () => {
+      frame.removeAttribute("srcdoc");
+    };
+    by("save").onclick = () => {
+      const a = document.createElement("a");
+      a.download = "index.html";
+      a.href = URL.createObjectURL(
+        new Blob([exportPage()], { type: "text/html;charset=utf-8" }),
+      );
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      status(
+        "Check your downloads. Open the saved file to review it. Publish only that file with the name index.html.",
+      );
+    };
+    by("words").oninput = () =>
+      status(
+        "Save again to keep your changes. A blank letter uses the original message.",
+      );
+  </script>
+</html>

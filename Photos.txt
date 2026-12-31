@@ -1,0 +1,10 @@
+# Laddu & Habu
+# Each photos/ path is relative to the Love folder.
+# For a new Downloads photo, paste its filename or full path after the = sign.
+# Save this file, then double-click Update Photos.command.
+
+1 = photos/WhatsApp Image 2026-12-31 at 19.34.01 (1).jpeg
+2 = photos/WhatsApp Image 2026-12-31 at 19.34.01.jpeg
+3 = photos/WhatsApp Image 2026-12-31 at 19.34.02 (1).jpeg
+4 = photos/WhatsApp Image 2026-12-31 at 19.34.02 (2).jpeg
+5 = photos/WhatsApp Image 2026-12-31 at 19.34.02.jpeg
